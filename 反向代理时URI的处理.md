@@ -38,5 +38,15 @@ location /name/ {
 
 这个时候，则会替换原有请求的URI。
 
+比如：
+```
+location /test/ {
+	set $uritest "/abc/";
+	proxy_pass http://127.0.0.1:91$uritest;
+}
+```
+
+访问`http://xxx/test/output.php`的话，那么实际上发现服务器的会是：`http://127.0.0.1/abc/`，而不会是`http://127.0.0.1/abc/output.php`，因为这个是替换全部的URI，而不是跟第一条一样，是替换部分URI。
+
 
 > nginx中关于proxy_pass的描述：https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass
