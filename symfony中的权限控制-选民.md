@@ -46,6 +46,16 @@ class PostController extends Controller
 
 这个方法通过传入两个参数给voters类的supports，supports通过这两个参数，来判断是否需要作出判断。如果返回true，则进一步调用该voters类中的`voteOnAttribute`来判断当前的访问是否有权限。
 
+## `isGranted`与`denyAccessUnlessGranted`的区别
+
+`denyAccessUnlessGranted`实际上等同于：
+
+```
+if (false === $authChecker->isGranted('ROLE_ADMIN')) {
+        throw new AccessDeniedException('Unable to access this page!');
+}
+```
+
 # 创建自定义的voters
 
 这里直接复制官方的例子：
